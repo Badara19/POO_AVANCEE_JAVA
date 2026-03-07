@@ -3,9 +3,8 @@ package sn.badaradev.app.model;
 public class Note {
     private  Etudiant etudiant ;
     private final Module module ;
-    private double valeur;
+    private double valeur;// double est un type primitif, pas besoin de validation de nullité, mais on peut valider la plage de valeurs.(char, int, float, long)
     
-
     public Note(Etudiant etudiant, Module module, double valeur) {
         if (etudiant == null) {
             throw new IllegalArgumentException("L'étudiant ne peut pas être nul");

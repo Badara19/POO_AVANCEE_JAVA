@@ -105,6 +105,7 @@ public class Main {
         // Registre<T extends Identifiable> : T doit implémenter Identifiable
         // → garantit l'accès à identifiant() pour détecter les doublons
         System.out.println("\n── Tests Registre<Etudiant> ──");
+        
         Registre<Etudiant> regEtu = new Registre<>(5);
 
         Etudiant re1 = new Etudiant("Alice", "alice@mail.com", "E001");
@@ -125,14 +126,14 @@ public class Main {
             regEtu.ajouter(re3);
             System.out.println("ERREUR : doublon accepté !");
         } catch (IllegalArgumentException ex) {
-            System.out.println("Doublon refusé ✅ : " + ex.getMessage());
+            System.out.println("Doublon refusé  : " + ex.getMessage());
         }
 
         // null interdit : un élément sans référence ne peut pas avoir d'identifiant()
         try {
             regEtu.ajouter(null);
         } catch (IllegalArgumentException ex) {
-            System.out.println("Null refusé ✅ : " + ex.getMessage());
+            System.out.println("Null refusé  : " + ex.getMessage());
         }
 
         // ── Registre<Module> : même logique, type différent ─────────────
@@ -146,7 +147,7 @@ public class Main {
 
         regMod.ajouter(rm1);
         regMod.ajouter(rm2);
-        System.out.println("Module trouvé : " + regMod.chercherParId("INF201").getLibelle()); // Algo
+        System.out.println("Module trouvé : " + regMod.chercherParId("Algo").getLibelle()); // Algo
 
         // rm3 partage le code "INF301" avec rm1 → rejet attendu
         try {

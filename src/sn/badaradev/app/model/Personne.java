@@ -23,7 +23,7 @@ public abstract class Personne {
     }
 
     public String identite(){
-            return this.getnom()+" "+this.getmail();
+            return getnom()+" "+getmail();
         }  
         
     public abstract String role();
